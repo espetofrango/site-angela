@@ -1,0 +1,111 @@
+---
+// arquivo: src/components/Portfolio.astro
+// Simulando posts/momentos do Instagram da Angela
+const posts = [
+    { title: "Neurociência & Negócios", subtitle: "Treinamentos", img: "/images/post1.jpg" },
+    { title: "Mentoria de Liderança", subtitle: "Resultados", img: "/images/post2.jpg" },
+    { title: "Palestras Motivacionais", subtitle: "Pessoas", img: "/images/post3.jpg" },
+    { title: "Business Partner", subtitle: "Processos", img: "/images/post4.jpg" }
+];
+---
+<section class="portfolio section-pad">
+    <div class="container">
+        <h2 class="reveal">impacto em<br/>ação.</h2>
+        <div class="portfolio-grid">
+            {posts.map((post, index) => (
+                <div class={`portfolio-item reveal delay-${(index % 3) + 1}`}>
+                    <div class="img-container">
+                        <img src={post.img} alt={post.title} loading="lazy" />
+                    </div>
+                    <div class="portfolio-info">
+                        <span class="category">{post.subtitle}</span>
+                        <h3>{post.title}</h3>
+                        <a href="https://www.instagram.com/angela.aparaiso/" target="_blank" rel="noopener" class="link">Ver no Instagram &rarr;</a>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .portfolio h2 {
+        font-size: clamp(3rem, 5vw, 5.5rem);
+        margin-bottom: var(--space-lg);
+    }
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: var(--space-md);
+        row-gap: var(--space-lg);
+    }
+    .portfolio-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px; /* Referência de bordas sutis do Wandelmaier */
+    }
+    .img-container {
+        width: 100%;
+        aspect-ratio: 4/3;
+        overflow: hidden;
+        border-radius: 12px;
+        background-color: #f0f0f0;
+    }
+    .img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        filter: grayscale(15%); /* Mantendo estética sóbria */
+    }
+    .portfolio-item:hover .img-container img {
+        transform: scale(1.05);
+    }
+    .portfolio-info {
+        padding: 1.5rem 0 0 0;
+    }
+    .category {
+        display: inline-block;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-gold);
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+    .portfolio-info h3 {
+        font-family: var(--font-sans); /* Mantendo sans nas vitrines */
+        font-size: 1.5rem;
+        font-weight: 500;
+        margin-bottom: 1rem;
+        color: var(--color-text);
+        line-height: 1.3;
+    }
+    .link {
+        font-size: 0.85rem;
+        color: var(--color-text-light);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        transition: color 0.3s ease;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 2px;
+    }
+    .link:hover {
+        color: var(--color-accent);
+        border-bottom: 1px solid var(--color-accent);
+    }
+
+    /* Desencontro elegante estilo editorial */
+    @media (min-width: 769px) {
+        .portfolio-item:nth-child(even) {
+            transform: translateY(var(--space-lg));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .portfolio-grid {
+            grid-template-columns: 1fr;
+            row-gap: var(--space-md);
+        }
+    }
+</style>

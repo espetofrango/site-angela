@@ -1,0 +1,105 @@
+---
+// arquivo: src/components/Services.astro
+const services = [
+    {
+        number: "01",
+        title: "Mentoria de Liderança",
+        desc: "Acompanhamento direto para gestores destravarem o potencial de suas equipes utilizando neurociência. Foco total em execução."
+    },
+    {
+        number: "02",
+        title: "Business Partner",
+        desc: "Uma visão estratégica e operacional de RH alinhada aos objetivos de negócio, estruturando processos eficientes."
+    },
+    {
+        number: "03",
+        title: "Treinamentos",
+        desc: "Capacitações in-company desenhadas para resolver dores reais de equipes comerciais ou operacionais."
+    },
+    {
+        number: "04",
+        title: "Palestras Motivacionais",
+        desc: "Intervenções enérgicas e baseadas em ciência. Sem jargões vazios, apenas ferramentas mentais para resultados práticos."
+    }
+];
+---
+<section class="services section-pad">
+    <div class="container container-services">
+        <h2 class="reveal">
+            soluções.<br/>
+            para o seu negócio.
+        </h2>
+        <div class="services-list">
+            {services.map((srv, index) => (
+                <div class={`service-card reveal delay-${index % 4}`}>
+                    <span class="srv-number">{srv.number}</span>
+                    <div class="srv-content">
+                        <h3>{srv.title}</h3>
+                        <p>{srv.desc}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .services {
+        background-color: var(--color-accent);
+        color: white;
+    }
+    .services h2 {
+        color: white;
+        font-size: clamp(3rem, 5vw, 5rem);
+        margin-bottom: var(--space-xl); /* Mais respiro entre título e itens do Wandelmaier */
+    }
+    .services-list {
+        display: flex;
+        flex-direction: column;
+    }
+    .service-card {
+        padding: 3rem 0;
+        border-top: 1px solid rgba(255,255,255,0.15);
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 2rem;
+        transition: background 0.3s ease, padding-left 0.3s ease;
+    }
+    .service-card:hover {
+        background: rgba(255,255,255,0.03);
+        padding-left: 1rem; /* Micro-interação premium */
+    }
+    .srv-number {
+        font-family: var(--font-serif);
+        font-size: 2.5rem;
+        color: var(--color-gold);
+        line-height: 1;
+    }
+    .srv-content {
+        max-width: 600px;
+    }
+    .service-card h3 {
+        color: white;
+        font-family: var(--font-sans);
+        font-size: 1.8rem;
+        font-weight: 400;
+        margin-bottom: 1rem;
+    }
+    .service-card p {
+        color: rgba(255,255,255,0.7);
+        font-size: 1.1rem;
+        font-weight: 300;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+        .service-card {
+            grid-template-columns: 1fr;
+            padding: 2rem 0;
+            gap: 1rem;
+        }
+        .srv-number {
+            font-size: 2rem;
+        }
+    }
+</style>

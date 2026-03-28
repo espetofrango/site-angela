@@ -1,0 +1,96 @@
+---
+---
+<section class="hero section-pad">
+    <div class="container hero-content">
+        <div class="hero-image-wrapper reveal">
+            <!-- Insira a foto real da Angela do Instagram aqui -->
+            <div class="hero-image-placeholder">
+                 <img src="/images/profile.jpg" alt="Angela Aparaiso em palestra" />
+            </div>
+        </div>
+        <div class="hero-text">
+            <h1 class="reveal delay-1">
+                Pessoas.<br/>
+                Processos.<br/>
+                Resultados.
+            </h1>
+            <p class="reveal delay-2">
+                Business Partner. Especialista em Coaching, Neurociência e Liderança.<br/>
+                Alavancando negócios através do desenvolvimento humano sustentável.
+            </p>
+            <div class="hero-actions reveal delay-3">
+                <a href="#contato" class="btn btn-primary">Fale comigo</a>
+                <a href="#sobre" class="btn btn-outline">Conheça mais</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: max(10vh, var(--space-xl));
+    }
+    .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: var(--space-lg);
+        align-items: center;
+    }
+    .hero-image-wrapper {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4/5;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+    .hero-image-placeholder {
+        width: 100%;
+        height: 100%;
+        background-color: #E2E8F0;
+    }
+    .hero-image-placeholder img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(10%); /* Toque editorial no tom da imagem */
+    }
+    .hero-text h1 {
+        font-size: clamp(4rem, 8vw, 8rem);
+        margin-bottom: var(--space-md);
+        letter-spacing: -0.03em;
+        line-height: 0.95;
+    }
+    .hero-text p {
+        font-size: clamp(1.2rem, 2vw, 1.5rem);
+        color: var(--color-text-light);
+        margin-bottom: var(--space-lg);
+        max-width: 600px;
+        font-weight: 300;
+    }
+    .hero-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+        .hero-content {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+        .hero-image-wrapper {
+            margin: 0 auto;
+            max-width: 400px;
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+        }
+        .hero-text p {
+            margin: 0 auto var(--space-lg) auto;
+        }
+        .hero-actions {
+            justify-content: center;
+        }
+    }
+</style>

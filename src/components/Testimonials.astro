@@ -1,0 +1,74 @@
+---
+// arquivo: src/components/Testimonials.astro
+const depoimentos = [
+    { text: `"A abordagem da Angela com a neurociência mudou a cultura da nossa equipe. Passamos a entender os processos e métricas através de uma lente humana, focada em liderança e resiliência."`, author: "Diretoria", role: "Indústria Nacional" },
+    { text: `"O papel do Business Partner foi crucial. Não tivemos apenas motivação nas palestras, mas implementação de método. É ciência, método e clareza voltados para geração de resultado real."`, author: "CEO", role: "Setor de Tecnologia" }
+];
+---
+<section class="testimonials section-pad">
+    <div class="container test-container">
+        <!-- Ícone simulado de aspas ou detalhe tipográfico premium -->
+        <span class="quote-mark reveal">"</span>
+        <div class="test-slider">
+            {depoimentos.map((d, i) => (
+                <div class={`test-card reveal delay-${i + 1}`}>
+                    <p class="quote">{d.text}</p>
+                    <div class="test-meta">
+                        <span class="author">{d.author}</span>
+                        <span class="role">{d.role}</span>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .testimonials {
+        background-color: var(--color-bg);
+    }
+    .quote-mark {
+        font-family: var(--font-serif);
+        font-size: 8rem;
+        color: var(--color-gold);
+        line-height: 0.5;
+        display: block;
+        margin-bottom: 2rem;
+    }
+    .test-slider {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--space-lg);
+    }
+    .test-card {
+        padding: 0; /* Design minimalista, sem cards. Apenas o texto puro. */
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .quote {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        line-height: 1.3;
+        margin-bottom: 2rem;
+        color: var(--color-text);
+        font-style: italic;
+    }
+    .test-meta {
+        border-top: 1px solid rgba(0,0,0,0.1);
+        padding-top: 1.5rem;
+    }
+    .author {
+        display: block;
+        font-weight: 500;
+        font-size: 1rem;
+        color: var(--color-text);
+        margin-bottom: 0.25rem;
+    }
+    .role {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-text-light);
+    }
+</style>

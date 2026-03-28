@@ -1,0 +1,16 @@
+{
+  "name": "site-angela",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/vercel": "^7.5.0",
+    "astro": "^4.5.0",
+    "typescript": "^5.4.0"
+  }
+}
